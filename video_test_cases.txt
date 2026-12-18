@@ -1,0 +1,188 @@
+TEST CASES FOR VIDEO
+
+TEST CASES FOR MEMBER
+
+1. User Registration
+SUCCESS: 2 -> John -> Smith -> 123 -> js@email.com -> Male -> 2000-01-01
+FAILURE: 2 -> John -> Smith -> .. -> .. -> .. -> invalid date
+
+2. Profile Management
+SUCCESS: LOGIN -> 2 -> change first name -> ENTER UNTIL SUCCESS
+FAILURE: LOGIN -> 2 -> ENTER UNTIL DATE -> invalid date
+
+3. Health History
+SUCCESS: LOGIN -> 5
+FAILURE: n/a
+
+4. Dashboard
+SUCCESS: LOGIN -> 1
+FAILURE: n/a
+
+TEST CASES FOR TRAINER
+
+1 - Login
+2 - Login as Trainer
+Oliver
+Walker
+1 - Set availability
+
+SUCCESS CASE:
+2 - Set Individual Timeslot
+2027-01-03
+9:00
+15:00
+
+ERROR CASE
+2 - Set Individual Timeslot
+2027-01-01
+8:00
+14:30
+
+SUCCESS CASE:
+1 - Set Recurring timeslot
+2027-04-02
+9:00
+17:00
+5
+
+ERROR CASE:
+1 - Set Recurring timeslot
+2026-05-04
+
+ERROR CASE:
+1 - Set Recurring timeslot
+2026-12-25
+10:00
+21:00
+7
+
+--------------
+2 - View Schedule
+
+_____________
+3 - Member Lookup
+
+SUCCESS CASE:
+Sophers
+de Jophers
+
+ERROR CASE:
+Jolly
+Louise
+
+Member - PT SESSION SCHEDULE / RESCHEDULE
+-----------------
+1 - Login 
+1 - Member login
+ava.martin@email.com
+
+SUCCESS CASE:
+7 - schedule PT session
+choose - Oliver Walker
+2027-04-02
+11:45
+12:37
+
+ERROR CASE:
+7 - schedule PT Session
+choose - Zang Zang
+2028-05-07
+22:25
+22:30
+
+RESCHEDULE
+8. - reschedule PT SESSION
+choose whichever one
+pick Oliver Walker
+2027-01-02
+8:00
+8:30
+
+RESCHEDULE ERROR CASE
+8. - reschedule PT SESSION
+choose whichever one
+pick Oliver Walker
+2029-01-02
+8:00
+8:30
+
+TEST CASES FOR ADMIN
+
+1. Group Class Registration
+SUCCESS: LOGIN -> 6 -> 2 -> added ___!
+FAILURE: LOGIN -> 6 -> 7 -> invalid choice
+
+===================================
+
+2. Class Management
+1 - Login
+3 - Login as Admin
+Moper
+Copps
+1 - Define new Class Booking
+
+SUCCESS CASE:
+Class Name: Bicep Blasters
+Choose a trainer: 3
+Choose a room: 4
+Capacity: 30
+Date (YYYY-MM-DD): 2027-01-01
+Start Time (24h): 10:00
+End Time (24h): 11:00
+Group Class Bicep Blasters successfully created!
+
+ERROR CASE:
+Class Name: Yoga Yes
+Choose a trainer: 3
+Choose a room: 2
+Capacity: 30
+Date (YYYY-MM-DD): 2026-12-18
+Start Time (24h): 10:00
+End Time (24h): 13:00
+The trainer is has not set their availability for the time.
+Group Class Booking Failed.
+
+===================================
+
+3. Room Booking
+1 - Login
+3 - Login as Admin
+Moper
+Copps
+2 - Change a Room Booking
+
+ERROR CASE:
+Choose a booking:
+Find these two bookings and type the # for Strength Training Room at this time:
+#. Yoga Studio | 2027-01-01 | 10:00:00 - 11:00:00
+#. Strength Training Room | 2027-01-01 | 10:00:00 - 11:00:00
+Choose a room: 2
+The room is already booked at that time.
+Room booking change failed.
+
+SUCCESS CASE:
+Choose a booking:
+Find these two bookings and type the # for Strength Training Room at this time:
+#. Yoga Studio | 2027-01-01 | 10:00:00 - 11:00:00
+#. Strength Training Room | 2027-01-01 | 10:00:00 - 11:00:00
+Choose a room: 1
+Room booking successfully changed!
+
+===================================
+
+4. Billing & Payment:
+1 - Login
+3 - Login as Admin
+Moper
+Copps
+3 - Billing
+
+SUCCESS CASE:
+1 - Generate Bill
+1 - Bill ## created. Use 'Add Line Item' to add charges.
+
+ERROR CASE:
+3 - Record Payment
+Choose a bill: 1
+Amount: 999999999
+Payment rejected: it is more than the balance owing.
